@@ -2,6 +2,7 @@
 ## BugFixes
 
 - **Pillow 13.0.0**: raised the Pillow floor and lock from 12.3.0 to 13.0.0 for the image-decoder CVEs the homelab security audit flagged in the production image. Every upload is decoded by Pillow, so this is the dependency that matters most.
+- **Werkzeug 3.1.9**: raised the floor and lock from 3.1.6 to 3.1.9 for PYSEC-2026-4312, which the dependency audit was failing on.
 
 ## Improvements
 
