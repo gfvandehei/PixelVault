@@ -1,6 +1,9 @@
 # [0.2.0]
 ## BugFixes
 
+- **Pillow 13.0.0**: raised the Pillow floor and lock from 12.3.0 to 13.0.0 for the image-decoder CVEs the homelab security audit flagged in the production image. Every upload is decoded by Pillow, so this is the dependency that matters most.
+- **Werkzeug 3.1.9**: raised the floor and lock from 3.1.6 to 3.1.9 for PYSEC-2026-4312, which the dependency audit was failing on.
+
 ## Improvements
 
 - **Account page** ([#31](https://github.com/gfvandehei/PixelVault/issues/31)): signed-in users get `/account`, reachable from the user menu, showing their username, email and join date, with a form to change their own password. Changing it signs the account out of **every other device** — the session and remember-me cookies now carry a per-user token that a password change rotates. **On the deploy that ships this, everyone is signed out once** and has to log in again: sessions issued before this release carry an identity the app no longer accepts, which is the same property that lets a password change revoke a stolen cookie. A notification email goes to the account's address whenever a password changes; a mail relay that refuses it does not undo the change. Recovering a *forgotten* password is still an admin's job by hand — that is [#33](https://github.com/gfvandehei/PixelVault/issues/33).
